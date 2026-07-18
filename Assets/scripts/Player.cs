@@ -12,6 +12,8 @@ public class Player : MonoBehaviour
     [SerializeField]
     private GameObject _tripleShotlaserPrefab;
     [SerializeField]
+    private GameObject _explosionPrefab;
+    [SerializeField]
     private float _fireRate = 0.1f;
     private float _nextFire;
     [SerializeField]
@@ -27,9 +29,16 @@ public class Player : MonoBehaviour
     [SerializeField]
     private GameObject _shieldVisulizer;
     [SerializeField]
+    private GameObject _thrustersVisulizer;
+    [SerializeField]
+    private GameObject _hurtVisulizer;
+    [SerializeField]
     private int _score;
 
     private UIManager _uiManager;
+
+    private Animator _animator;
+    private int horizontalHash;
 
     void Start()
     {
@@ -38,6 +47,8 @@ public class Player : MonoBehaviour
         _fireRate = 0.1f;
         _spawnManager = GameObject.Find("Spawn_Manager").GetComponent<SpawnManager>();
         _uiManager = GameObject.Find("Canvas").GetComponent<UIManager>();
+        _animator = GetComponent<Animator>();
+        horizontalHash = Animator.StringToHash("HorizontalInput");
 
         if (_spawnManager == null)
         {
@@ -81,6 +92,8 @@ public class Player : MonoBehaviour
         float verticalInput = Input.GetAxis("Vertical");
         Vector3 _direction = new Vector3(horizontalInput, verticalInput, 0);
 
+        _animator.SetFloat(horizontalHash, horizontalInput);
+
         if (_isSpeedBoostActive)
         {
             transform.Translate(_direction * _speed * _speedMultiplyer * Time.deltaTime);
@@ -112,9 +125,13 @@ public class Player : MonoBehaviour
         }
 
         _lives--;
-        if (_lives < 1)
+        if (_lives == 1) {
+            _hurtVisulizer.SetActive(true);
+        }
+        else if (_lives < 1)
         {
             _spawnManager.OnPlayerDeath();
+            Instantiate(_explosionPrefab, transform.position, Quaternion.identity);
             Destroy(this.gameObject);
         }
     }
