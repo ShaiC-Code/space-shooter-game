@@ -51,5 +51,6 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Space-Shooter-Pro.slnx"
+    "dotnet.defaultSolution": "Space-Shooter-Pro.slnx",
+    "dotnet.preferCSharpExtension": true
 }

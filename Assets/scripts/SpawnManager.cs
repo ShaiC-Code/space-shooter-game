@@ -12,7 +12,7 @@ public class SpawnManager : MonoBehaviour
     [SerializeField]
     private GameObject _tripleShotPowerupPrefab;
     [SerializeField]
-    private GameObject _speedUpPowerupPrefab;    
+    private GameObject _speedUpPowerupPrefab;
     [SerializeField]
     private GameObject _shieldsPowerupPrefab;
 
@@ -59,7 +59,7 @@ public class SpawnManager : MonoBehaviour
             yield return new WaitForSeconds(UnityEngine.Random.Range(3, 8));
         }
     }
-    
+
     IEnumerator SpawnShieldsRoutine()
     {
         while (_isSpawning)
@@ -69,7 +69,7 @@ public class SpawnManager : MonoBehaviour
             Instantiate(_speedUpPowerupPrefab, posToSpawn, Quaternion.identity);
             yield return new WaitForSeconds(UnityEngine.Random.Range(5, 10));
         }
-    }    
+    }
 
     IEnumerator SpawnSpeedupRoutine()
     {

@@ -16,14 +16,14 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float _fireRate = 0.1f;
     private float _nextFire;
-    [SerializeField]
+    // [SerializeField]
     private int _lives = 3;
     private SpawnManager _spawnManager;
     // variable for isTripleShotActive
     [SerializeField]
     private bool _isTripleShotActive = false;
     [SerializeField]
-    private bool _isSpeedBoostActive = false;   
+    private bool _isSpeedBoostActive = false;
     [SerializeField]
     private bool _isShieldActive = false;
     [SerializeField]
@@ -34,6 +34,12 @@ public class Player : MonoBehaviour
     private GameObject _hurtVisulizer;
     [SerializeField]
     private int _score;
+    [SerializeField]
+    private GameObject _livesDisplay;
+    private GameObject _threeLives;
+    private GameObject _twoLives;
+    private GameObject _oneLives;
+    private GameObject _zeroLives;
 
     private UIManager _uiManager;
 
@@ -50,12 +56,18 @@ public class Player : MonoBehaviour
         _animator = GetComponent<Animator>();
         horizontalHash = Animator.StringToHash("HorizontalInput");
 
+        _threeLives = _livesDisplay.transform.Find("Three").gameObject;
+        _twoLives = _livesDisplay.transform.Find("Two").gameObject;
+        _oneLives = _livesDisplay.transform.Find("One").gameObject;
+        _zeroLives = _livesDisplay.transform.Find("Zero").gameObject;
+        SyncLivesDisplay();
+
         if (_spawnManager == null)
         {
             Debug.LogError("The SpawnManager is null!");
         }
 
-        if(_uiManager == null)
+        if (_uiManager == null)
         {
             Debug.LogError("The UIManager is null!");
         }
@@ -79,7 +91,7 @@ public class Player : MonoBehaviour
             }
             else
             {
-                Instantiate(_laserPrefab, transform.position + new Vector3(0, 1.032f, 0), Quaternion.identity);    
+                Instantiate(_laserPrefab, transform.position + new Vector3(0, 1.032f, 0), Quaternion.identity);
             }
             // instantiate 3 lasers (triple shot prefab)
 
@@ -125,7 +137,9 @@ public class Player : MonoBehaviour
         }
 
         _lives--;
-        if (_lives == 1) {
+        SyncLivesDisplay();
+        if (_lives == 1)
+        {
             _hurtVisulizer.SetActive(true);
         }
         else if (_lives < 1)
@@ -144,7 +158,7 @@ public class Player : MonoBehaviour
         _isTripleShotActive = true;
         StartCoroutine(TripleShotPowerDownRoutine());
     }
-    
+
     public void SpeedBoostActive()
     {
         _isSpeedBoostActive = true;
@@ -162,6 +176,30 @@ public class Player : MonoBehaviour
     {
         _score += points;
         _uiManager.UpdateScore(_score);
+    }
+
+    private void SyncLivesDisplay()
+    {
+        _threeLives.SetActive(false);
+        _twoLives.SetActive(false);
+        _oneLives.SetActive(false);
+        _zeroLives.SetActive(false);
+
+        switch (_lives)
+        {
+            case 3:
+                _threeLives.SetActive(true);
+                break;
+            case 2:
+                _twoLives.SetActive(true);
+                break;
+            case 1:
+                _oneLives.SetActive(true);
+                break;
+            case 0:
+                _zeroLives.SetActive(true);
+                break;
+        }
     }
 
     IEnumerator ShieldsDeactiveRoutine()
@@ -182,7 +220,7 @@ public class Player : MonoBehaviour
             yield return new WaitForSeconds(5.0f);
             _isTripleShotActive = false;
         }
-        
+
     }
 
     IEnumerator SpeedBoostPowerDownRoutine()

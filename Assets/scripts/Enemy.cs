@@ -18,7 +18,7 @@ public class Enemy : MonoBehaviour
     {
         transform.Translate(Vector3.down * _speed * Time.deltaTime);
 
-        if(transform.position.y < -5f)
+        if (transform.position.y < -5f)
         {
             float randomX = Random.Range(-8f, 9f);
             transform.position = new Vector3(randomX, 8f, 0);
@@ -35,7 +35,8 @@ public class Enemy : MonoBehaviour
                 _player.Damage();
             }
             Destroy(this.gameObject);
-        } else if (other.CompareTag("Laser"))
+        }
+        else if (other.CompareTag("Laser"))
         {
             Destroy(other.gameObject);
             Destroy(this.gameObject);
